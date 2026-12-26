@@ -5,6 +5,8 @@ import "./ProductDetails.css"
 import { FaStar } from "react-icons/fa6";
 import { TiShoppingCart } from "react-icons/ti";
 import { FaRegStarHalfStroke } from "react-icons/fa6";
+import { FaRegHeart } from "react-icons/fa";
+import { FaShare } from "react-icons/fa";
 export default function ProductDetils() {
     const { id } = useParams();
 
@@ -13,6 +15,10 @@ export default function ProductDetils() {
 
 const [product, setProduct] = useState(null);
 const [loading, setLoading] = useState(true);
+
+const [relatedProduct, setRelatedProduct] = useState([]);
+const [loadingRelatedProduct, setLoadingRelatedProduct] = useState(true);
+
 
 
 useEffect(() => {
@@ -33,6 +39,10 @@ useEffect(() => {
     fetchProductDetails();
 }, [id])
 
+
+
+
+
 console.log(product);
 
 if (loading) {
@@ -46,23 +56,19 @@ if (loading) {
             <div className="container">
 
                 <div className="img_item">
-
-
+                    
                     <div className="big_img">
-
-                        <img src={product.images[0]} alt={product.title} />
-
+                        <img id='big_img' src={product.images[0]} alt={product.title} />
+                            </div>
 
                         <div className="sm_img">
 
-                            {product.images.map((image, index) => (
-                                <img key={index} src={image} alt={`${product.title} ${index + 1}`} />
+                            {product.images.map((img, index) => (
+                                <img key={index} src={img} alt={product.title} onClick={()=> document.getElementById("big_img").src = img} />
                             ))}
-                        </div>
+
                         </div>         
 -                </div>
-
-
 
                 <div className="details_item">
                     <h1 className='name'>{product.title}</h1>
@@ -78,7 +84,7 @@ if (loading) {
                     <h5>Availability: <span>{product.availabilityStatus}</span></h5>
                     <h5>Brand: <span>{product.brand}</span></h5>
                     <p className='desc'>{product.description}</p>
-                    <h5 className='stock'>Stock: <span>Hurry Up! Only{product.stock} product</span></h5>
+                    <h5 className='stock'>Stock: <span>Hurry Up! Only {product.stock} product</span></h5>
 
 
                                 <button className='btn'> 
@@ -86,7 +92,11 @@ if (loading) {
                                 </button>
 
 
-
+                            
+                        <div className="icons">
+                        <span><FaRegHeart /></span>
+                        <span><FaShare /></span>
+                        </div>
 
                 </div>
             </div>
